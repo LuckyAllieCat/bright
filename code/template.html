@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Brighter Code</title>
-<meta name="theme-color" content="#1d9fe6">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Brighter Code">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<script>try { if (localStorage.getItem('brighterCode.theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+<script>try { if (localStorage.getItem('brighterCode.theme') !== 'light') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root {   /* light (default): white and blue, like AnkiDroid */
   --nav: #1d9fe6; --nav-text: #ffffff; --nav-active: #ffffff;
@@ -27,14 +27,14 @@
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
   color-scheme: light;
 }
-:root[data-theme="dark"] {
-  --nav: #1e2a33; --nav-text: #e8eef2; --nav-active: #64b5f6;
-  --bg: #1c1f22; --panel: #25292d; --text: #e6eaed; --muted: #9aa5ad; --line: #353b41;
-  --accent: #1a86c4; --accent-text: #ffffff; --link: #7ab8ec; --done: #66bb6a;
-  --ok-bg: #1d3524; --ok-line: #2f6b3d; --ok-text: #a8e2b4;
-  --bad-bg: #3a2224; --bad-line: #7a3a3e; --bad-text: #f1b1b1;
-  --info-bg: #1f2e3b; --info-line: #34506a;
-  --code-bg: #1b1f23; --editor-bg: #1b1f23; --tag: #243745; --tag-text: #9ccdf3; --key: #353b41; --key-bar: #141719;
+:root[data-theme="dark"] {   /* Notebook: near-black, white/grey, hairlines */
+  --nav: #0b0b0b; --nav-text: #f2f2f2; --nav-active: #f2f2f2;
+  --bg: #0b0b0b; --panel: #0b0b0b; --text: #f2f2f2; --muted: #8a8a8a; --line: rgba(255,255,255,.14);
+  --accent: #f2f2f2; --accent-text: #0b0b0b; --link: #f2f2f2; --done: #f2f2f2;
+  --ok-bg: rgba(150,220,170,.06); --ok-line: rgba(150,220,170,.4); --ok-text: #c4ebcf;
+  --bad-bg: rgba(240,150,150,.06); --bad-line: rgba(240,150,150,.4); --bad-text: #f3c0c0;
+  --info-bg: #111111; --info-line: rgba(255,255,255,.14);
+  --code-bg: #141414; --editor-bg: #0b0b0b; --tag: transparent; --tag-text: #8a8a8a; --key: #1a1a1a; --key-bar: #050505;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -145,6 +145,22 @@ body.typing main { padding-bottom: 120px; }
 @media (hover: hover) and (pointer: fine) { .keys { display: none; } }
 @media (max-width: 520px) { h1 { font-size: 23px; } ol.ex a { grid-template-columns: 22px 2em 1fr; } ol.ex .tag { display: none; } .tabs a { padding-inline: 7px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Notebook look (the dark theme) */
+:root[data-theme="dark"] body { font-family: Inter, system-ui, sans-serif; font-size: 16px; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 40px 40px; }
+:root[data-theme="dark"] nav.top { border-bottom: 1px solid var(--line); }
+:root[data-theme="dark"] .brand { font: 400 28px/1 "Bebas Neue", sans-serif; letter-spacing: .04em; }
+:root[data-theme="dark"] .tabs a { font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; border-bottom-width: 2px; }
+:root[data-theme="dark"] h1 { font: 400 46px/.95 "Bebas Neue", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+:root[data-theme="dark"] h2 { font-weight: 500; }
+:root[data-theme="dark"] :is(.lesson h3, .lbl, .crumbs, .tag, .btn, .seg button) { font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+:root[data-theme="dark"] :is(details.unit, .statement, pre.block, .edwrap, .btn, .result, .note, .setting, .seg, .bar, .bar i, .tag, .keys button, .result pre, .statement code, .note code) { border-radius: 0; }
+:root[data-theme="dark"] .tag { border: 1px solid var(--line); }
+:root[data-theme="dark"] .bar { height: 2px; }
+:root[data-theme="dark"] .dot { border-color: #4d4d4d; }
+:root[data-theme="dark"] .dot.ok::after { border-color: #0b0b0b; }
+:root[data-theme="dark"] .keys { box-shadow: none; border-top: 1px solid var(--line); }
+:root[data-theme="dark"] .keys button { box-shadow: none; border: 1px solid var(--line); }
+@media (max-width: 520px) { :root[data-theme="dark"] h1 { font-size: 38px; } :root[data-theme="dark"] nav.top .in { gap: 8px; flex-wrap: nowrap; } :root[data-theme="dark"] .tabs a { letter-spacing: .08em; padding-inline: 6px; } :root[data-theme="dark"] .brand { font-size: 24px; white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -531,15 +547,15 @@ function settings() {
   const dark = document.documentElement.dataset.theme === 'dark';
   main.innerHTML = `<h1>Settings</h1><p class="sub">Saved in this browser.</p>
     <div class="setting"><div><b>Theme</b><p>Light is white and blue. Dark is easier on the eyes at night.</p></div>
-      <div class="seg" role="group" aria-label="Theme"><button data-theme="light" aria-pressed="${!dark}">Light</button><button data-theme="dark" aria-pressed="${dark}">Dark</button></div></div>`;
+      <div class="seg" role="group" aria-label="Theme"><button data-theme="light" aria-pressed="${!dark}">Light</button><button data-theme="dark" aria-pressed="${dark}">Notebook</button></div></div>`;
   main.querySelectorAll('.seg button').forEach(b => b.onclick = () => { setTheme(b.dataset.theme); settings(); });
 }
 function setTheme(t) {
   if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#1e2a33' : '#1d9fe6';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b0b0b' : '#1d9fe6';
   try { localStorage.setItem('brighterCode.theme', t); } catch (e) {}
 }
-if (document.documentElement.dataset.theme === 'dark') document.querySelector('meta[name=theme-color]').content = '#1e2a33';
+document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme === 'dark' ? '#0b0b0b' : '#1d9fe6';
 
 function route() {
   const [, sk, id] = location.hash.split('/').map(decodeURIComponent);
