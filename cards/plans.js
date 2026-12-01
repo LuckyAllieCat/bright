@@ -56,18 +56,15 @@ function loadPlans() {
         if (!Number.isInteger(c.day) || c.day < 1 || c.day > 14) throw new Error(`${where}: day must be 1–14`);
         if (!TYPES.includes(c.type)) throw new Error(`${where}: unknown type "${c.type}"`);
         if (!c.front || !c.back) throw new Error(`${where}: front and back are required`);
+        if (c.type !== 'vocab') continue;   // vocab only: rule, form and sentence cards are left out
         const sp = speech(c, L);
-        const big = sp?.onFront || c.type === 'vocab';
+        // the foreign word always goes on the front; Settings → "Show English first" turns cards around
+        const [fw, en] = sp?.english ? [c.back, c.front] : [c.front, c.back];
         const note = c.note ? `<div class="note">${txt(c.note)}</div>` : '';
         const card = { id: c.id, d: L.key, u, day: c.day, type: c.type, tags: dk.tags || [],
-          f: `<div class="ans${big ? ' big' : ''}">${txt(c.front)}</div>`,
-          b: `<div class="ans">${txt(c.back)}</div>` + note };
-        if (sp) { card.say = noStress(sp.say); if (sp.onFront) card.auto = 1; }
-        // English → foreign cards also get the other way round, for "foreign language first"
-        if (sp?.english && (c.type === 'sentence' || c.type === 'vocab')) {
-          card.rf = `<div class="ans big">${txt(c.back)}</div>`;
-          card.rb = `<div class="ans">${txt(c.front)}</div>` + note;
-        }
+          f: `<div class="ans big">${txt(fw)}</div>`,
+          b: `<div class="ans">${txt(en)}</div>` + note };
+        if (sp) { card.say = noStress(sp.say); card.auto = 1; }
         cards.push(card);
         perDay[c.day] = (perDay[c.day] || 0) + 1;
         perSub[subs[u]] = (perSub[subs[u]] || 0) + 1;

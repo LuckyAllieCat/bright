@@ -16,6 +16,7 @@ const note = s => s ? `<div class="note">${txt(s)}</div>` : '';
 
 // Vocab only: each card is one target-language word/short phrase with its meaning, harvested from
 // lesson examples and from the lesson questions that are really vocab pairs. Dictation stays as audio cards.
+const INCLUDE_LESSONS = false;   // vocab only; true brings back lesson phrases + Listening cards
 const MAX_WORDS = 3;
 const TARGET_CHARS = { 'tr-TR': /[çğıİöşüÇĞÖŞÜ]/, 'ru-RU': /[Ѐ-ӿ]/, 'it-IT': /[àèéìòù]/ };
 const words = s => s.trim().split(/\s+/).length;
@@ -94,7 +95,7 @@ for (const [key, name, lang] of SUBJECTS) {
     if (old) { if (!old.means.some(x => norm(x) === norm(m))) old.means.push(m); return; }
     byKey.set(k, card(`${key}.${letter ? k : 'v.' + k}`, letter ? 'Alphabet' : lessonCategory(t, m, lang), t, m, n));
   };
-  c.units.forEach(u => u.lessons.forEach(l => {
+  if (INCLUDE_LESSONS) c.units.forEach(u => u.lessons.forEach(l => {
     ((l.teach && l.teach.examples) || []).forEach(([t, m]) => { if (words(t) <= MAX_WORDS) addLesson(t, m, ''); });
     l.qs.flatMap(q => [q, ...(q.v || [])]).forEach(q => vocabPairs(q, lang).forEach(([t, m, n]) => addLesson(t, m, n)));
     l.qs.filter(q => q.t === 'dictation').forEach(q => mine.push({ id: q.id, d: key, cat: 'Listening',
