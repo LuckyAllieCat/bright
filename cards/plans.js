@@ -77,10 +77,11 @@ function loadPlans() {
 }
 
 // replace any earlier plan decks in `data` with the current JSON files; plan decks go first in the deck list
+const INCLUDE_PLANS = false;   // off: one vocab deck per language, no plan/grammar decks
 function addPlans(data) {
   const old = new Set(data.decks.filter(d => d.plan).map(d => d.key));
   const base = { decks: data.decks.filter(d => !d.plan), cards: data.cards.filter(c => !old.has(c.d) && !/^(it|tr|ru)-\d/.test(c.id)) };
-  const p = loadPlans();
+  const p = INCLUDE_PLANS ? loadPlans() : { decks: [], cards: [], report: {} };
   return { data: { decks: p.decks.concat(base.decks), cards: p.cards.concat(base.cards) }, report: p.report };
 }
 

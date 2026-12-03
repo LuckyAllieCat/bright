@@ -4,7 +4,7 @@ AnkiDroid-style vocabulary flashcards for Turkish, Russian and Italian, sorted i
 
 `node build.js` builds the decks from the core word lists in `vocab.js` (lesson phrases are off: `INCLUDE_LESSONS` in build.js) and writes `index.html`. Progress is saved in the browser. Settings has a backup file option.
 
-## 2-week plan decks
+## 2-week plan decks (turned off: `INCLUDE_PLANS` in plans.js)
 
 `plans/italian_flashcards_2w.json`, `plans/turkish_flashcards_2w.json` and `plans/russian_flashcards_2w.json` become the decks Italiano, Türkçe and Русский (`plans.js`).
 

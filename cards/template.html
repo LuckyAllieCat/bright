@@ -223,6 +223,7 @@ function planInit() {
     for (const d of DATA.decks) if (!d.plan && PLANS.some(p => p.lang === d.lang)) pause[d.key] = 1;
     S.settings.plansAdded = 1; changed = true;
   }
+  if (!PLANS.length && S.settings.plansAdded) { delete S.settings.pauseNew; delete S.settings.plansAdded; changed = true; }   // plans removed: un-pause the language decks
   if (changed) { S.settings.m = Date.now(); saveLocal(); }
 }
 planInit();
@@ -523,7 +524,7 @@ function renderSettings() {
       <div class="field"><label for="sFile">Restore from a backup file</label><input id="sFile" type="file" accept=".json,application/json"></div>
       <div class="field"><label for="sRestore">Or paste a backup</label><textarea id="sRestore" placeholder="Paste a backup here"></textarea></div>
       <div class="btnrow"><button class="btn flat" data-act="restore">Restore</button></div>
-      <p class="help">${DATA.cards.length} cards, vocabulary only: the topic word lists and the words from the 2-week plans.</p>
+      <p class="help">${DATA.cards.length} cards, vocabulary only: the topic word lists.</p>
     </div></section>`;
 }
 function saveSettings() {
